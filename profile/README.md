@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="profile/logo-wordmark.svg" width="440" alt="PurpleBPF">
+  <img src="logo-wordmark.svg" width="440" alt="PurpleBPF">
 </p>
 
 <h3 align="center">공격을 자동 생성해 스스로 사각지대를 메우는 컨테이너 런타임 방어 루프</h3>
