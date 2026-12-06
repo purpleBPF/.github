@@ -1,14 +1,12 @@
 <p align="center">
-  <img src="logo-wordmark.svg" width="440" alt="PurpleBPF">
+  <img src="./assets/banner.svg" width="100%" alt="PurpleBPF — Generate · Execute · Detect · Measure"/>
 </p>
 
-<h3 align="center">공격을 자동 생성해 스스로 사각지대를 메우는 컨테이너 런타임 방어 루프</h3>
-
 <p align="center">
-  <img src="https://img.shields.io/badge/RED_%C3%97_BLUE-PURPLE-534AB7?style=for-the-badge&labelColor=1A1A18" alt="Red x Blue = Purple">
-  <img src="https://img.shields.io/badge/eBPF-Tetragon-534AB7?style=for-the-badge&logo=linux&logoColor=white&labelColor=1A1A18" alt="eBPF Tetragon">
-  <img src="https://img.shields.io/badge/MITRE-ATT%26CK-534AB7?style=for-the-badge&labelColor=1A1A18" alt="MITRE ATT&CK">
-  <img src="https://img.shields.io/badge/STATUS-RESEARCH_PROTOTYPE-534AB7?style=for-the-badge&labelColor=1A1A18" alt="Research prototype">
+  <a href="https://github.com/purpleBPF/purplebpf"><img src="https://img.shields.io/badge/main%20repo-purplebpf-7F77DD?style=for-the-badge&logo=github&logoColor=white&labelColor=0F0D1E" alt="Main repository"/></a>
+  <a href="https://github.com/purpleBPF/docs"><img src="https://img.shields.io/badge/design%20docs-docs-378ADD?style=for-the-badge&logo=github&logoColor=white&labelColor=0F0D1E" alt="Design docs"/></a>
+  <img src="https://img.shields.io/badge/MITRE-ATT%26CK-D85A30?style=for-the-badge&labelColor=0F0D1E" alt="MITRE ATT&CK"/>
+  <img src="https://img.shields.io/badge/status-research%20prototype-CECBF6?style=for-the-badge&labelColor=0F0D1E" alt="Research prototype"/>
 </p>
 
 <p align="center">
@@ -30,7 +28,7 @@ PurpleBPF는 공격(🔴 red)과 방어(🔵 blue)를 eBPF 위에서 합친 **se
 ## 🔁 The Loop
 
 <p align="center">
-  <img src="loop.svg" width="860" alt="Generate → Validate → Execute → Detect → Measure → FN 재겨냥">
+  <img src="./assets/loop.svg" width="100%" alt="Generate → Validate → Execute → Detect → Measure → FN 재겨냥">
 </p>
 
 라운드 하나(생성 → 측정)는 Dagster `coverage_loop`가 사람 개입 없이 돌린다.
@@ -85,12 +83,21 @@ PurpleBPF는 공격(🔴 red)과 방어(🔵 blue)를 eBPF 위에서 합친 **se
   </tr>
 </table>
 
-## 👥 Contributors
+## 👥 Members
 
-<a href="https://github.com/purpleBPF/purplebpf/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=purpleBPF/purplebpf" alt="contributors">
-</a>
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/galgalrobot"><img src="https://avatars.githubusercontent.com/u/113568273?v=4&s=120" width="80" alt="galgalrobot"/><br/><sub><b>권준희</b><br/>@galgalrobot</sub></a></td>
+    <td align="center"><a href="https://github.com/chlgmltn"><img src="https://avatars.githubusercontent.com/u/133852698?v=4&s=120" width="80" alt="chlgmltn"/><br/><sub><b>최희수</b><br/>@chlgmltn</sub></a></td>
+    <td align="center"><a href="https://github.com/stacknoah"><img src="https://avatars.githubusercontent.com/u/98939393?v=4&s=120" width="80" alt="stacknoah"/><br/><sub><b>Jaewoo Song</b><br/>@stacknoah</sub></a></td>
+    <td align="center"><a href="https://github.com/phw0773"><img src="https://avatars.githubusercontent.com/u/165365821?v=4&s=120" width="80" alt="phw0773"/><br/><sub><b>박혜원</b><br/>@phw0773</sub></a></td>
+    <td align="center"><a href="https://github.com/jeun66"><img src="https://avatars.githubusercontent.com/u/161836293?v=4&s=120" width="80" alt="jeun66"/><br/><sub><b>송정은</b><br/>@jeun66</sub></a></td>
+  </tr>
+</table>
 
 ---
 
-<p align="center"><sub><code>root@purplebpf:~$ attack | detect | measure | retarget</code></sub></p>
+<p align="center">
+  <img src="./logo-wordmark.svg" width="220" alt="PurpleBPF"/><br/>
+  <sub><code>root@purplebpf:~$ attack | detect | measure | retarget</code></sub>
+</p>
