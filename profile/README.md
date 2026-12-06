@@ -90,7 +90,7 @@ PurpleBPF는 공격(🔴 red)과 방어(🔵 blue)를 eBPF 위에서 합친 **se
   <tr>
     <td align="center"><a href="https://github.com/galgalrobot"><img src="https://avatars.githubusercontent.com/u/113568273?v=4&s=120" width="80" alt="galgalrobot"/><br/><sub><b>권준희</b><br/>@galgalrobot</sub></a></td>
     <td align="center"><a href="https://github.com/chlgmltn"><img src="https://avatars.githubusercontent.com/u/133852698?v=4&s=120" width="80" alt="chlgmltn"/><br/><sub><b>최희수</b><br/>@chlgmltn</sub></a></td>
-    <td align="center"><a href="https://github.com/stacknoah"><img src="https://avatars.githubusercontent.com/u/98939393?v=4&s=120" width="80" alt="stacknoah"/><br/><sub><b>Jaewoo Song</b><br/>@stacknoah</sub></a></td>
+    <td align="center"><a href="https://github.com/stacknoah"><img src="https://avatars.githubusercontent.com/u/98939393?v=4&s=120" width="80" alt="stacknoah"/><br/><sub><b>송재우</b><br/>@stacknoah</sub></a></td>
     <td align="center"><a href="https://github.com/phw0773"><img src="https://avatars.githubusercontent.com/u/165365821?v=4&s=120" width="80" alt="phw0773"/><br/><sub><b>박혜원</b><br/>@phw0773</sub></a></td>
     <td align="center"><a href="https://github.com/jeun66"><img src="https://avatars.githubusercontent.com/u/161836293?v=4&s=120" width="80" alt="jeun66"/><br/><sub><b>송정은</b><br/>@jeun66</sub></a></td>
   </tr>
