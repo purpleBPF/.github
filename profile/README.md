@@ -1,31 +1,32 @@
 <p align="center">
-  <img src="./assets/banner.svg" width="100%" alt="PurpleBPF — Generate · Execute · Detect · Measure"/>
+  <img src="./assets/banner.svg" width="100%" alt="PurpleBPF — red team attacks meet blue team eBPF detection"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/purpleBPF/purplebpf"><img src="https://img.shields.io/badge/main%20repo-purplebpf-7F77DD?style=for-the-badge&logo=github&logoColor=white&labelColor=0F0D1E" alt="Main repository"/></a>
-  <a href="https://github.com/purpleBPF/docs"><img src="https://img.shields.io/badge/design%20docs-docs-378ADD?style=for-the-badge&logo=github&logoColor=white&labelColor=0F0D1E" alt="Design docs"/></a>
-  <img src="https://img.shields.io/badge/MITRE-ATT%26CK-D85A30?style=for-the-badge&labelColor=0F0D1E" alt="MITRE ATT&CK"/>
-  <img src="https://img.shields.io/badge/status-research%20prototype-CECBF6?style=for-the-badge&labelColor=0F0D1E" alt="Research prototype"/>
+  <a href="https://github.com/purpleBPF/purplebpf"><code>cd ~/purplebpf</code></a>&nbsp;&nbsp;
+  <a href="https://github.com/purpleBPF/docs"><code>cd ~/docs</code></a>&nbsp;&nbsp;
+  <a href="https://github.com/purpleBPF/docs/blob/main/architecture/README.md"><code>cat architecture.md</code></a>&nbsp;&nbsp;
+  <a href="https://github.com/purpleBPF/docs/blob/main/data-model/README.md"><code>cat data-model.md</code></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/purpleBPF/purplebpf"><b>Code</b></a> ·
-  <a href="https://github.com/purpleBPF/docs"><b>Docs</b></a> ·
-  <a href="https://github.com/purpleBPF/docs/blob/main/architecture/README.md"><b>Architecture</b></a> ·
-  <a href="https://github.com/purpleBPF/docs/blob/main/data-model/README.md"><b>Data model</b></a>
+  <img src="https://img.shields.io/badge/MITRE-ATT%26CK-E0603A?style=flat-square&labelColor=22090A" alt="MITRE ATT&CK"/>
+  <img src="https://img.shields.io/badge/eBPF-Tetragon-3D8FE0?style=flat-square&labelColor=06162E" alt="eBPF Tetragon"/>
+  <img src="https://img.shields.io/badge/status-research%20prototype-8C83F0?style=flat-square&labelColor=1B1436" alt="Research prototype"/>
 </p>
 
----
-
-> **탐지 도구는 자기가 무엇을 놓치고 있는지 스스로 알지 못한다.**
+```console
+$ whoami
+> 탐지 도구는 자기가 무엇을 놓치고 있는지 스스로 알지 못한다.
+> 그래서 공격을 직접 만들어 쏘고, 놓친 것만 다시 겨냥한다.
+```
 
 PurpleBPF는 공격(🔴 red)과 방어(🔵 blue)를 eBPF 위에서 합친 **self-evolving coverage loop**이다.
 공격을 자동 생성·실행해 방어가 얼마나 탐지하는지 측정하고, 놓친 공격(False Negative)만 다시 겨냥해 룰을 스스로 보강한다.
 
 공격을 직접 만들고 직접 쏘기 때문에 정답(ground truth)을 라벨링 비용 없이 얻는다. **생성이 곧 라벨이다.**
 
-## 🔁 The Loop
+## [ 0x00 ] The Loop
 
 <p align="center">
   <img src="./assets/loop.svg" width="100%" alt="Generate → Validate → Execute → Detect → Measure → FN 재겨냥">
@@ -33,7 +34,7 @@ PurpleBPF는 공격(🔴 red)과 방어(🔵 blue)를 eBPF 위에서 합친 **se
 
 라운드 하나(생성 → 측정)는 Dagster `coverage_loop`가 사람 개입 없이 돌린다.
 
-## 🎯 겨냥하는 축
+## [ 0x01 ] 겨냥하는 축
 
 | 축 | ATT&CK | 노리는 지점 |
 |---|---|---|
@@ -43,14 +44,14 @@ PurpleBPF는 공격(🔴 red)과 방어(🔵 blue)를 eBPF 위에서 합친 **se
 
 **타깃**: 보안 전문팀이 없는 클라우드 네이티브 스타트업·중소기업
 
-## 📦 Repositories
+## [ 0x02 ] Repositories
 
 | 저장소 | 설명 |
 |---|---|
 | [**purplebpf**](https://github.com/purpleBPF/purplebpf) | 공격 생성·검증·실행, Tetragon 매퍼, dbt 커버리지 모델, Dagster 오케스트레이션 |
 | [**docs**](https://github.com/purpleBPF/docs) | 아키텍처 다이어그램, PostgreSQL ERD, Iceberg·dbt 데이터 모델 설명 |
 
-## 🛠️ Stack
+## [ 0x03 ] Stack
 
 <table>
   <tr>
@@ -83,7 +84,7 @@ PurpleBPF는 공격(🔴 red)과 방어(🔵 blue)를 eBPF 위에서 합친 **se
   </tr>
 </table>
 
-## 👥 Members
+## [ 0x04 ] Members
 
 <table>
   <tr>

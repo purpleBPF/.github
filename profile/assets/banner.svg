@@ -1,101 +1,158 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="PurpleBPF — Generate, Execute, Detect, Measure">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="PurpleBPF — red team attacks meet blue team eBPF detection">
   <title>PurpleBPF</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0F0D1E"/>
-      <stop offset="1" stop-color="#1E1745"/>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0" stop-color="#22090A"/>
+      <stop offset="0.36" stop-color="#140B12"/>
+      <stop offset="0.5" stop-color="#1B1436"/>
+      <stop offset="0.64" stop-color="#0B0F1E"/>
+      <stop offset="1" stop-color="#06162E"/>
     </linearGradient>
-    <radialGradient id="glowRed" cx="0.06" cy="0.15" r="0.4">
-      <stop offset="0" stop-color="#D85A30" stop-opacity="0.30"/>
-      <stop offset="1" stop-color="#D85A30" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowBlue" cx="0.96" cy="0.95" r="0.45">
-      <stop offset="0" stop-color="#378ADD" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#378ADD" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#7F77DD" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#7F77DD" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.06"/>
+    <linearGradient id="seam" x1="0" x2="1">
+      <stop offset="0" stop-color="#534AB7" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#534AB7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#534AB7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.22" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.78" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade"><rect x="0" y="78" width="1280" height="262" fill="url(#fadeV)"/></mask>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" fill-opacity="0.035"/>
     </pattern>
-    <linearGradient id="trace" x1="0" x2="1">
-      <stop offset="0" stop-color="#D85A30" stop-opacity="0"/>
-      <stop offset="0.3" stop-color="#D85A30"/>
-      <stop offset="0.6" stop-color="#7F77DD"/>
-      <stop offset="0.85" stop-color="#378ADD"/>
-      <stop offset="1" stop-color="#378ADD" stop-opacity="0"/>
+    <linearGradient id="title" x1="0" x2="1">
+      <stop offset="0" stop-color="#F6B9A2"/>
+      <stop offset="0.5" stop-color="#D3CFFA"/>
+      <stop offset="1" stop-color="#A6CDF4"/>
     </linearGradient>
-    <linearGradient id="bpf" x1="0" x2="1">
-      <stop offset="0" stop-color="#C9C4F5"/>
-      <stop offset="1" stop-color="#7F77DD"/>
-    </linearGradient>
-    <clipPath id="round"><rect width="1280" height="340" rx="22"/></clipPath>
-    <clipPath id="typing">
-      <rect x="320" y="270" width="0" height="40">
-        <animate attributeName="width" values="0;470;470;0" keyTimes="0;0.45;0.9;1" dur="7s" repeatCount="indefinite"/>
-      </rect>
-    </clipPath>
+    <clipPath id="frame"><rect width="1280" height="360" rx="10"/></clipPath>
   </defs>
 
-  <g clip-path="url(#round)">
-    <rect width="1280" height="340" fill="url(#bg)"/>
-    <rect width="1280" height="340" fill="url(#dots)"/>
-    <rect width="1280" height="340" fill="url(#glowRed)"/>
-    <rect width="1280" height="340" fill="url(#glowBlue)"/>
-    <path d="M0 322 L170 322 L182 312 L194 331 L206 322 L860 322 L872 296 L886 334 L900 268 L914 332 L928 322 L1080 322 L1094 308 L1108 332 L1122 322 L1280 322" fill="none" stroke="url(#trace)" stroke-width="2.5" stroke-linejoin="round" opacity="0.25"/>
-    <path d="M0 322 L170 322 L182 312 L194 331 L206 322 L860 322 L872 296 L886 334 L900 268 L914 332 L928 322 L1080 322 L1094 308 L1108 332 L1122 322 L1280 322" fill="none" stroke="url(#trace)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="240 1400">
-      <animate attributeName="stroke-dashoffset" from="1640" to="0" dur="4.5s" repeatCount="indefinite"/>
-    </path>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="360" fill="url(#bg)"/>
+    <rect x="440" width="400" height="360" fill="url(#seam)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="1280" height="360" fill="url(#scan)"/>
+
+    <!-- red team / blue team headers -->
+    <g font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="13" font-weight="700" letter-spacing="2">
+      <circle cx="44" cy="42" r="5" fill="#E0603A"><animate attributeName="opacity" values="1;0.25;1" dur="1.2s" repeatCount="indefinite"/></circle>
+      <text x="58" y="47" fill="#E0603A">RED TEAM</text>
+      <text x="160" y="47" fill="#8E8AA8" font-weight="400" letter-spacing="0">/ attack generator · executor</text>
+      <circle cx="1236" cy="42" r="5" fill="#3D8FE0"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.2s" repeatCount="indefinite"/></circle>
+      <text x="1222" y="47" text-anchor="end" fill="#3D8FE0">BLUE TEAM</text>
+      <text x="1112" y="47" text-anchor="end" fill="#8E8AA8" font-weight="400" letter-spacing="0">tetragon eBPF · mapper /</text>
+      <line x1="40" y1="62" x2="430" y2="62" stroke="#E0603A" stroke-opacity="0.35"/>
+      <line x1="850" y1="62" x2="1240" y2="62" stroke="#3D8FE0" stroke-opacity="0.35"/>
+    </g>
+
+    <!-- scrolling logs -->
+    <g font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="14" mask="url(#fade)">
+      <svg x="0" y="78" width="440" height="262" viewBox="0 78 440 262" overflow="hidden">
+      <g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -184" dur="9s" repeatCount="indefinite"/>
+        <text x="44" y="96" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain t1611_escape.json</text>
+        <text x="44" y="119" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  unshare -m -p -f /bin/sh</text>
+        <text x="44" y="142" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  mount /dev/sda1 /mnt/host</text>
+        <text x="44" y="165" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  chroot /mnt/host cat /etc/shadow</text>
+        <text x="44" y="188" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain t1548_001_setuid.json</text>
+        <text x="44" y="211" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  cp /bin/sh /tmp/x; chmod u+s /tmp/x</text>
+        <text x="44" y="234" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain iouring_read.json</text>
+        <text x="44" y="257" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  io_uring_enter → read /etc/passwd</text>
+        <text x="44" y="280" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain t1611_escape.json</text>
+        <text x="44" y="303" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  unshare -m -p -f /bin/sh</text>
+        <text x="44" y="326" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  mount /dev/sda1 /mnt/host</text>
+        <text x="44" y="349" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  chroot /mnt/host cat /etc/shadow</text>
+        <text x="44" y="372" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain t1548_001_setuid.json</text>
+        <text x="44" y="395" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  cp /bin/sh /tmp/x; chmod u+s /tmp/x</text>
+        <text x="44" y="418" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain iouring_read.json</text>
+        <text x="44" y="441" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  io_uring_enter → read /etc/passwd</text>
+        <text x="44" y="464" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain t1611_escape.json</text>
+        <text x="44" y="487" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  unshare -m -p -f /bin/sh</text>
+        <text x="44" y="510" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  mount /dev/sda1 /mnt/host</text>
+        <text x="44" y="533" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  chroot /mnt/host cat /etc/shadow</text>
+        <text x="44" y="556" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain t1548_001_setuid.json</text>
+        <text x="44" y="579" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  cp /bin/sh /tmp/x; chmod u+s /tmp/x</text>
+        <text x="44" y="602" text-anchor="start" fill="#F6B9A2" fill-opacity="1" font-weight="700">$ run chain iouring_read.json</text>
+        <text x="44" y="625" text-anchor="start" fill="#F6B9A2" fill-opacity="0.7">  io_uring_enter → read /etc/passwd</text>
+      </g>
+      </svg>
+      <svg x="840" y="78" width="440" height="262" viewBox="840 78 440 262" overflow="hidden">
+      <g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -184" dur="9s" repeatCount="indefinite"/>
+        <text x="1236" y="96" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">process_exec /bin/sh  parent=nginx</text>
+        <text x="1236" y="119" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1059.004  anomalous-shell-spawn</text>
+        <text x="1236" y="142" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">kprobe sys_mount  ns=container</text>
+        <text x="1236" y="165" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1611  escape-to-host</text>
+        <text x="1236" y="188" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">kprobe security_bprm_check  suid</text>
+        <text x="1236" y="211" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1548.001  setuid-abuse</text>
+        <text x="1236" y="234" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">io_uring_enter  fd=/etc/passwd</text>
+        <text x="1236" y="257" text-anchor="end" fill="#D3CFFA" fill-opacity="1" font-weight="700">  ✗ MISSED  → FN · retarget</text>
+        <text x="1236" y="280" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">process_exec /bin/sh  parent=nginx</text>
+        <text x="1236" y="303" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1059.004  anomalous-shell-spawn</text>
+        <text x="1236" y="326" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">kprobe sys_mount  ns=container</text>
+        <text x="1236" y="349" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1611  escape-to-host</text>
+        <text x="1236" y="372" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">kprobe security_bprm_check  suid</text>
+        <text x="1236" y="395" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1548.001  setuid-abuse</text>
+        <text x="1236" y="418" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">io_uring_enter  fd=/etc/passwd</text>
+        <text x="1236" y="441" text-anchor="end" fill="#D3CFFA" fill-opacity="1" font-weight="700">  ✗ MISSED  → FN · retarget</text>
+        <text x="1236" y="464" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">process_exec /bin/sh  parent=nginx</text>
+        <text x="1236" y="487" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1059.004  anomalous-shell-spawn</text>
+        <text x="1236" y="510" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">kprobe sys_mount  ns=container</text>
+        <text x="1236" y="533" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1611  escape-to-host</text>
+        <text x="1236" y="556" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">kprobe security_bprm_check  suid</text>
+        <text x="1236" y="579" text-anchor="end" fill="#A6CDF4" fill-opacity="1" font-weight="700">  ✓ T1548.001  setuid-abuse</text>
+        <text x="1236" y="602" text-anchor="end" fill="#A6CDF4" fill-opacity="0.7">io_uring_enter  fd=/etc/passwd</text>
+        <text x="1236" y="625" text-anchor="end" fill="#D3CFFA" fill-opacity="1" font-weight="700">  ✗ MISSED  → FN · retarget</text>
+      </g>
+      </svg>
+    </g>
+
+    <!-- seams -->
+    <line x1="440" y1="0" x2="440" y2="360" stroke="#E0603A" stroke-opacity="0.25"/>
+    <line x1="840" y1="0" x2="840" y2="360" stroke="#3D8FE0" stroke-opacity="0.25"/>
+
+    <!-- packets flying into the shield -->
+    <circle r="4" fill="#E0603A">
+      <animateMotion path="M430 120 C500 120 540 100 600 100" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4" fill="#3D8FE0">
+      <animateMotion path="M850 120 C780 120 740 100 680 100" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
   </g>
 
-  <!-- shield: red and blue meet in the middle and become purple -->
-  <circle cx="171" cy="166" r="130" fill="url(#halo)">
-    <animate attributeName="opacity" values="0.55;1;0.55" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <g transform="translate(75 55) scale(2.1)">
+  <!-- center: shield + wordmark -->
+  <g transform="translate(587 34) scale(1.15)">
     <path d="M46 4 L82 16 L82 50 C82 78 63 96 46 104 C29 96 10 78 10 50 L10 16 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="2.6" stroke-linejoin="round"/>
     <path d="M46 4 L82 16 L82 50 C82 78 63 96 46 104 Z" fill="#CECBF6" opacity="0.55"/>
     <path d="M28 46 C37 46 37 64 46 64 C55 64 55 46 64 46" fill="none" stroke="#534AB7" stroke-width="3" stroke-linecap="round"/>
     <circle cx="28" cy="46" r="4.5" fill="#D85A30"/>
     <circle cx="64" cy="46" r="4.5" fill="#378ADD"/>
     <circle r="3.2" fill="#D85A30">
-      <animateMotion path="M28 46 C37 46 37 64 46 64" dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear"/>
-      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.52;1" dur="2.4s" repeatCount="indefinite"/>
+      <animateMotion path="M28 46 C37 46 37 64 46 64" dur="1.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.52;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
     <circle r="3.2" fill="#378ADD">
-      <animateMotion path="M64 46 C55 46 55 64 46 64" dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear"/>
-      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.52;1" dur="2.4s" repeatCount="indefinite"/>
+      <animateMotion path="M64 46 C55 46 55 64 46 64" dur="1.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.52;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
     <circle cx="46" cy="64" r="5" fill="none" stroke="#534AB7" stroke-width="1.6">
-      <animate attributeName="r" values="5;5;16" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0;0.9;0" keyTimes="0;0.5;0.52;1" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="5;5;18" keyTimes="0;0.5;1" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.9;0" keyTimes="0;0.5;0.52;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
     <circle cx="46" cy="64" r="5" fill="#534AB7">
-      <animate attributeName="r" values="5;5;7;5" keyTimes="0;0.5;0.6;1" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="5;5;7;5" keyTimes="0;0.5;0.6;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
   </g>
-
-  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
-    <text x="318" y="122" font-size="76" font-weight="700" fill="#FFFFFF" letter-spacing="-1">Purple<tspan fill="url(#bpf)">BPF</tspan></text>
-    <text x="322" y="170" font-size="24" font-weight="600" fill="#CECBF6" letter-spacing="2"><tspan fill="#F4B49C">GENERATE</tspan> · <tspan fill="#F4B49C">EXECUTE</tspan> · <tspan fill="#9CC8F2">DETECT</tspan> · MEASURE</text>
-    <text x="322" y="212" font-size="21" fill="#A7A3C9">공격을 자동 생성해 스스로 사각지대를 메우는 컨테이너 런타임 방어 루프</text>
-    <text x="322" y="242" font-size="19" fill="#A7A3C9">Self-evolving detection coverage loop — red team × blue team on eBPF.</text>
-  </g>
-
-  <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16">
-    <g clip-path="url(#typing)">
-      <text x="322" y="290" fill="#CECBF6"><tspan fill="#8B86B8">root@purplebpf:~$</tspan> attack | detect | measure | retarget</text>
-    </g>
-    <rect x="322" y="276" width="9" height="18" fill="#CECBF6">
-      <animate attributeName="x" values="322;792;792;322" keyTimes="0;0.45;0.9;1" dur="7s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" calcMode="discrete"/>
-    </rect>
-  </g>
-
-  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="15" font-weight="600">
-    <rect x="1030" y="34" width="212" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.08" stroke="#CECBF6" stroke-opacity="0.4"/>
-    <text x="1136" y="56" text-anchor="middle" fill="#CECBF6">Purple Team × eBPF</text>
-  </g>
+  <text x="640" y="214" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5" fill="url(#title)">PurpleBPF</text>
+  <text x="640" y="246" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="15" font-weight="700" letter-spacing="3" fill="#D3CFFA"><tspan fill="#F6B9A2">RED</tspan> × <tspan fill="#A6CDF4">BLUE</tspan> = PURPLE</text>
+  <text x="640" y="282" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="15" fill="#C3BFDD">공격을 스스로 만들어 사각지대를 메우는</text>
+  <text x="640" y="304" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="15" fill="#C3BFDD">컨테이너 런타임 방어 루프</text>
+  <text x="640" y="336" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="12" fill="#8E8AA8">self-evolving detection coverage loop</text>
 </svg>

@@ -1,87 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="PurpleBPF loop: Generate, Validate, Execute, Detect, Measure, then retarget the false negatives">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-label="PurpleBPF coverage loop: Generate, Validate, Execute, Detect, Measure, then retarget the false negatives">
   <title>PurpleBPF coverage loop</title>
   <defs>
-    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0F0D1E"/>
-      <stop offset="1" stop-color="#1E1745"/>
-    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#534AB7" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#534AB7" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1280" height="300" rx="22" fill="url(#panel)"/>
-  <text x="24" y="40" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#D85A30">OFFENSE · RED</text>
-  <line x1="22" y1="50" x2="754" y2="50" stroke="#D85A30" stroke-opacity="0.55" stroke-width="2"/>
-  <text x="780" y="40" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#378ADD">DEFENSE · BLUE</text>
-  <line x1="778" y1="50" x2="1006" y2="50" stroke="#378ADD" stroke-opacity="0.55" stroke-width="2"/>
-  <text x="1032" y="40" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#7F77DD">MEASURE · PURPLE</text>
-  <line x1="1030" y1="50" x2="1258" y2="50" stroke="#7F77DD" stroke-opacity="0.55" stroke-width="2"/>
-  <g>
-    <rect x="22" y="66" width="228" height="146" rx="16" fill="#D85A30" fill-opacity="0.10" stroke="#D85A30" stroke-width="1.6" stroke-opacity="0.45">
-      <animate attributeName="stroke-opacity" values="1;0.45;0.45" keyTimes="0;0.167;1" dur="6.0s" repeatCount="indefinite"/>
-      <animate attributeName="fill-opacity" values="0.26;0.1;0.1" keyTimes="0;0.167;1" dur="6.0s" repeatCount="indefinite"/>
-    </rect>
-    <text x="42" y="100" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="700" fill="#F4B49C">01</text>
-    <text x="42" y="136" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Generate</text>
-    <text x="42" y="168" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">Neo4j ATT&amp;CK 지식그래프</text>
-    <text x="42" y="190" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">GraphRAG + gemma2</text>
-  </g>
-  <path d="M255 139.0 l14 0 m-6 -5 l6 5 l-6 5" fill="none" stroke="#F4B49C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <animate attributeName="opacity" values="1;0.35;0.35" keyTimes="0;0.167;1" dur="6.0s" repeatCount="indefinite"/>
+
+  <!-- terminal window -->
+  <rect x="1" y="1" width="1278" height="468" rx="12" fill="#0D0C16" stroke="#2C2745"/>
+  <rect x="1" y="44" width="1278" height="425" fill="url(#grid)"/>
+  <path d="M1 44 V13 Q1 1 13 1 H1267 Q1279 1 1279 13 V44 Z" fill="#17142A"/>
+  <line x1="1" y1="44" x2="1279" y2="44" stroke="#2C2745"/>
+  <circle cx="26" cy="23" r="6.5" fill="#E0603A"/>
+  <circle cx="48" cy="23" r="6.5" fill="#8C83F0"/>
+  <circle cx="70" cy="23" r="6.5" fill="#3D8FE0"/>
+  <text x="640.0" y="28" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="13" fill="#8E8AA8">purplebpf — dagster job: coverage_loop</text>
+
+  <!-- ring -->
+  <circle cx="300" cy="268" r="180" fill="url(#core)"/>
+  <path d="M300 128 A140 140 0 1 1 300 408 A140 140 0 1 1 300 128" fill="none" stroke="#3A3458" stroke-width="2"/>
+  <path d="M166.9 224.7 A140 140 0 0 1 300.0 128.0" fill="none" stroke="#8C83F0" stroke-width="3" stroke-dasharray="7 7">
+    <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1s" repeatCount="indefinite"/>
   </path>
-  <g>
-    <rect x="274" y="66" width="228" height="146" rx="16" fill="#D85A30" fill-opacity="0.10" stroke="#D85A30" stroke-width="1.6" stroke-opacity="0.45">
-      <animate attributeName="stroke-opacity" values="0.45;0.45;1;0.45;0.45" keyTimes="0;0.167;0.250;0.333;1" dur="6.0s" repeatCount="indefinite"/>
-      <animate attributeName="fill-opacity" values="0.1;0.1;0.26;0.1;0.1" keyTimes="0;0.167;0.250;0.333;1" dur="6.0s" repeatCount="indefinite"/>
-    </rect>
-    <text x="294" y="100" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="700" fill="#F4B49C">02</text>
-    <text x="294" y="136" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Validate</text>
-    <text x="294" y="168" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">1차 필터 · Validator L1–L3</text>
-    <text x="294" y="190" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">REVIEW → Slack 2차 검수</text>
-  </g>
-  <path d="M507 139.0 l14 0 m-6 -5 l6 5 l-6 5" fill="none" stroke="#F4B49C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <animate attributeName="opacity" values="0.35;0.35;1;0.35;0.35" keyTimes="0;0.167;0.250;0.333;1" dur="6.0s" repeatCount="indefinite"/>
+  <text x="197.7" y="127.2" text-anchor="end" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="13" font-weight="700" fill="#D3CFFA">FN 재겨냥 ↺</text>
+  <path d="M300 128 A140 140 0 1 1 300 408 A140 140 0 1 1 300 128" fill="none" stroke="#D3CFFA" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 880" stroke-opacity="0.75">
+    <animate attributeName="stroke-dashoffset" from="90" to="-789.6" dur="7.5s" repeatCount="indefinite"/>
   </path>
-  <g>
-    <rect x="526" y="66" width="228" height="146" rx="16" fill="#D85A30" fill-opacity="0.10" stroke="#D85A30" stroke-width="1.6" stroke-opacity="0.45">
-      <animate attributeName="stroke-opacity" values="0.45;0.45;1;0.45;0.45" keyTimes="0;0.333;0.417;0.500;1" dur="6.0s" repeatCount="indefinite"/>
-      <animate attributeName="fill-opacity" values="0.1;0.1;0.26;0.1;0.1" keyTimes="0;0.333;0.417;0.500;1" dur="6.0s" repeatCount="indefinite"/>
-    </rect>
-    <text x="546" y="100" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="700" fill="#F4B49C">03</text>
-    <text x="546" y="136" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Execute</text>
-    <text x="546" y="168" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">Lima VM 일회용 컨테이너</text>
-    <text x="546" y="190" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">실행 로그 → y_true</text>
-  </g>
-  <path d="M759 139.0 l14 0 m-6 -5 l6 5 l-6 5" fill="none" stroke="#F4B49C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <animate attributeName="opacity" values="0.35;0.35;1;0.35;0.35" keyTimes="0;0.333;0.417;0.500;1" dur="6.0s" repeatCount="indefinite"/>
-  </path>
-  <g>
-    <rect x="778" y="66" width="228" height="146" rx="16" fill="#378ADD" fill-opacity="0.10" stroke="#378ADD" stroke-width="1.6" stroke-opacity="0.45">
-      <animate attributeName="stroke-opacity" values="0.45;0.45;1;0.45;0.45" keyTimes="0;0.500;0.583;0.667;1" dur="6.0s" repeatCount="indefinite"/>
-      <animate attributeName="fill-opacity" values="0.1;0.1;0.26;0.1;0.1" keyTimes="0;0.500;0.583;0.667;1" dur="6.0s" repeatCount="indefinite"/>
-    </rect>
-    <text x="798" y="100" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="700" fill="#9CC8F2">04</text>
-    <text x="798" y="136" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Detect</text>
-    <text x="798" y="168" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">Tetragon eBPF · Mapper</text>
-    <text x="798" y="190" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">detections → y_pred</text>
-  </g>
-  <path d="M1011 139.0 l14 0 m-6 -5 l6 5 l-6 5" fill="none" stroke="#9CC8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <animate attributeName="opacity" values="0.35;0.35;1;0.35;0.35" keyTimes="0;0.500;0.583;0.667;1" dur="6.0s" repeatCount="indefinite"/>
-  </path>
-  <g>
-    <rect x="1030" y="66" width="228" height="146" rx="16" fill="#7F77DD" fill-opacity="0.10" stroke="#7F77DD" stroke-width="1.6" stroke-opacity="0.45">
-      <animate attributeName="stroke-opacity" values="0.45;0.45;1;0.45;0.45" keyTimes="0;0.667;0.750;0.833;1" dur="6.0s" repeatCount="indefinite"/>
-      <animate attributeName="fill-opacity" values="0.1;0.1;0.26;0.1;0.1" keyTimes="0;0.667;0.750;0.833;1" dur="6.0s" repeatCount="indefinite"/>
-    </rect>
-    <text x="1050" y="100" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="700" fill="#CECBF6">05</text>
-    <text x="1050" y="136" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">Measure</text>
-    <text x="1050" y="168" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">Iceberg · DuckDB · dbt</text>
-    <text x="1050" y="190" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" fill="#A7A3C9">TP · FN · invalid → Grafana</text>
-  </g>
-  <path d="M1144.0 216 v20 H136.0 v-20" fill="none" stroke="#7F77DD" stroke-opacity="0.35" stroke-width="1.8"/>
-  <path d="M1144.0 216 v20 H136.0 v-20" fill="none" stroke="#CECBF6" stroke-width="2" stroke-dasharray="6 8">
-    <animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2.5s" repeatCount="indefinite"/>
-  </path>
-  <circle r="5" fill="#CECBF6">
-    <animateMotion path="M1144.0 216 v20 H136.0 v-20" dur="6.0s" repeatCount="indefinite" keyPoints="0;0;1" keyTimes="0;0.833;1" calcMode="linear"/>
-    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.833;0.843;0.98;1" dur="6.0s" repeatCount="indefinite"/>
+  <circle cx="300.0" cy="128.0" r="30" fill="#E0603A" fill-opacity="0.14" stroke="#E0603A" stroke-width="2">
+    <animate attributeName="r" values="36;30;30;36" keyTimes="0;0.12;0.97;1" dur="7.5s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0.5;0.14;0.14;0.5" keyTimes="0;0.12;0.97;1" dur="7.5s" repeatCount="indefinite"/>
   </circle>
-  <text x="640.0" y="278" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="14" font-weight="600" fill="#CECBF6">↺ 놓친 공격(FN)만 다음 라운드 생성 목표로 되먹인다 · 1–5는 Dagster coverage_loop가 자동으로 돈다</text>
+  <text x="300.0" y="134.0" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="17" font-weight="700" fill="#FFFFFF">01</text>
+  <text x="300.0" y="76.0" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#EDEBFA">Generate</text>
+  <circle cx="433.1" cy="224.7" r="30" fill="#E0603A" fill-opacity="0.14" stroke="#E0603A" stroke-width="2">
+    <animate attributeName="r" values="30;30;36;30;30" keyTimes="0;0.170;0.200;0.320;1" dur="7.5s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0.14;0.14;0.5;0.14;0.14" keyTimes="0;0.170;0.200;0.320;1" dur="7.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="433.1" y="230.7" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="17" font-weight="700" fill="#FFFFFF">02</text>
+  <text x="488.3" y="212.8" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#EDEBFA">Validate</text>
+  <circle cx="382.3" cy="381.3" r="30" fill="#E0603A" fill-opacity="0.14" stroke="#E0603A" stroke-width="2">
+    <animate attributeName="r" values="30;30;36;30;30" keyTimes="0;0.370;0.400;0.520;1" dur="7.5s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0.14;0.14;0.5;0.14;0.14" keyTimes="0;0.370;0.400;0.520;1" dur="7.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="382.3" y="387.3" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="17" font-weight="700" fill="#FFFFFF">03</text>
+  <text x="416.4" y="434.2" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#EDEBFA">Execute</text>
+  <circle cx="217.7" cy="381.3" r="30" fill="#3D8FE0" fill-opacity="0.14" stroke="#3D8FE0" stroke-width="2">
+    <animate attributeName="r" values="30;30;36;30;30" keyTimes="0;0.570;0.600;0.720;1" dur="7.5s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0.14;0.14;0.5;0.14;0.14" keyTimes="0;0.570;0.600;0.720;1" dur="7.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="217.7" y="387.3" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="17" font-weight="700" fill="#FFFFFF">04</text>
+  <text x="183.6" y="434.2" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#EDEBFA">Detect</text>
+  <circle cx="166.9" cy="224.7" r="30" fill="#8C83F0" fill-opacity="0.14" stroke="#8C83F0" stroke-width="2">
+    <animate attributeName="r" values="30;30;36;30;30" keyTimes="0;0.770;0.800;0.920;1" dur="7.5s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0.14;0.14;0.5;0.14;0.14" keyTimes="0;0.770;0.800;0.920;1" dur="7.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="166.9" y="230.7" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="17" font-weight="700" fill="#FFFFFF">05</text>
+  <text x="111.7" y="212.8" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#EDEBFA">Measure</text>
+  <circle r="7" fill="#FFFFFF">
+    <animateMotion path="M300 128 A140 140 0 1 1 300 408 A140 140 0 1 1 300 128" dur="7.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="300" y="242" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="12" font-weight="700" letter-spacing="3" fill="#8E8AA8">ROUND</text>
+  <text x="300" y="286" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="40" font-weight="700" fill="#FFFFFF" opacity="1">01
+    <animate attributeName="opacity" values="1;0;0" dur="22.5s" repeatCount="indefinite" calcMode="discrete"/>
+  </text>
+  <text x="300" y="286" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="40" font-weight="700" fill="#FFFFFF" opacity="0">02
+    <animate attributeName="opacity" values="0;1;0" dur="22.5s" repeatCount="indefinite" calcMode="discrete"/>
+  </text>
+  <text x="300" y="286" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="40" font-weight="700" fill="#FFFFFF" opacity="0">03
+    <animate attributeName="opacity" values="0;0;1" dur="22.5s" repeatCount="indefinite" calcMode="discrete"/>
+  </text>
+  <text x="300" y="312" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="11" fill="#8E8AA8">auto · dagster</text>
+
+  <!-- step list -->
+  <rect x="640" y="92" width="600" height="54" rx="6" fill="#E0603A" fill-opacity="0">
+    <animate attributeName="fill-opacity" values="0.16;0;0;0.16" keyTimes="0;0.12;0.97;1" dur="7.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="640" y="92" width="3" height="54" fill="#E0603A"/>
+  <text x="660" y="115" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="14" font-weight="700" fill="#E0603A">01</text>
+  <text x="696" y="115" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Generate</text>
+  <text x="696" y="136" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13.5" fill="#B5B1CF">Neo4j ATT&amp;CK 지식그래프 → GraphRAG + gemma2 공격 체인</text>
+  <rect x="640" y="156" width="600" height="54" rx="6" fill="#E0603A" fill-opacity="0">
+    <animate attributeName="fill-opacity" values="0;0;0.16;0;0" keyTimes="0;0.170;0.200;0.320;1" dur="7.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="640" y="156" width="3" height="54" fill="#E0603A"/>
+  <text x="660" y="179" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="14" font-weight="700" fill="#E0603A">02</text>
+  <text x="696" y="179" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Validate</text>
+  <text x="696" y="200" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13.5" fill="#B5B1CF">1차 필터 · Validator L1–L3 · REVIEW는 Slack 2차 검수</text>
+  <rect x="640" y="220" width="600" height="54" rx="6" fill="#E0603A" fill-opacity="0">
+    <animate attributeName="fill-opacity" values="0;0;0.16;0;0" keyTimes="0;0.370;0.400;0.520;1" dur="7.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="640" y="220" width="3" height="54" fill="#E0603A"/>
+  <text x="660" y="243" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="14" font-weight="700" fill="#E0603A">03</text>
+  <text x="696" y="243" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Execute</text>
+  <text x="696" y="264" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13.5" fill="#B5B1CF">Lima VM 일회용 컨테이너에서 실행 → y_true</text>
+  <rect x="640" y="284" width="600" height="54" rx="6" fill="#3D8FE0" fill-opacity="0">
+    <animate attributeName="fill-opacity" values="0;0;0.16;0;0" keyTimes="0;0.570;0.600;0.720;1" dur="7.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="640" y="284" width="3" height="54" fill="#3D8FE0"/>
+  <text x="660" y="307" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="14" font-weight="700" fill="#3D8FE0">04</text>
+  <text x="696" y="307" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Detect</text>
+  <text x="696" y="328" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13.5" fill="#B5B1CF">Tetragon eBPF 탐지 · Mapper가 detections 기록 → y_pred</text>
+  <rect x="640" y="348" width="600" height="54" rx="6" fill="#8C83F0" fill-opacity="0">
+    <animate attributeName="fill-opacity" values="0;0;0.16;0;0" keyTimes="0;0.770;0.800;0.920;1" dur="7.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="640" y="348" width="3" height="54" fill="#8C83F0"/>
+  <text x="660" y="371" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="14" font-weight="700" fill="#8C83F0">05</text>
+  <text x="696" y="371" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Measure</text>
+  <text x="696" y="392" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13.5" fill="#B5B1CF">Iceberg · DuckDB · dbt로 TP / FN / invalid 계산</text>
+  <text x="640" y="440" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="14" font-weight="700" fill="#D3CFFA">↺ 05에서 나온 FN만 다음 라운드 01의 생성 목표로 되먹인다</text>
 </svg>
