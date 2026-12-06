@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="250" viewBox="0 0 880 250" role="img" aria-label="PurpleBPF loop: Generate, Validate, Execute, Detect, Measure, then retarget false negatives">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Helvetica, Arial, sans-serif; }
+    .t { fill: #1A1A18; font-size: 16px; font-weight: 700; }
+    .s { fill: #45443F; font-size: 12px; }
+    .n { fill: #FFFFFF; font-size: 12px; font-weight: 700; }
+    .band { font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+    .edge { stroke: #8A887F; }
+    .ret { stroke: #534AB7; }
+    .lbl { fill: #534AB7; font-size: 13px; font-weight: 700; }
+    .lblbg { fill: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      .edge { stroke: #77756C; }
+      .ret { stroke: #AFA9EC; }
+      .lbl { fill: #CECBF6; }
+      .lblbg { fill: #0D1117; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8A887F"/>
+    </marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#534AB7"/>
+    </marker>
+  </defs>
+
+  <!-- bands -->
+  <text x="185" y="20" text-anchor="middle" class="band" fill="#D85A30">OFFENSE · RED</text>
+  <line x1="12" y1="28" x2="508" y2="28" stroke="#D85A30" stroke-width="2" opacity="0.6"/>
+  <text x="610" y="20" text-anchor="middle" class="band" fill="#378ADD">DEFENSE · BLUE</text>
+  <line x1="537" y1="28" x2="683" y2="28" stroke="#378ADD" stroke-width="2" opacity="0.6"/>
+  <text x="785" y="20" text-anchor="middle" class="band" fill="#7F77DD">MEASURE · PURPLE</text>
+  <line x1="712" y1="28" x2="858" y2="28" stroke="#534AB7" stroke-width="2" opacity="0.6"/>
+
+  <!-- nodes -->
+  <g>
+    <rect x="12" y="44" width="148" height="100" rx="12" fill="#FBE9E3" stroke="#D85A30" stroke-width="2"/>
+    <circle cx="32" cy="64" r="11" fill="#D85A30"/><text x="32" y="68" text-anchor="middle" class="n">1</text>
+    <text x="50" y="70" class="t">Generate</text>
+    <text x="86" y="100" text-anchor="middle" class="s">ATT&amp;CK 지식그래프</text>
+    <text x="86" y="120" text-anchor="middle" class="s">GraphRAG + gemma</text>
+  </g>
+  <g>
+    <rect x="187" y="44" width="148" height="100" rx="12" fill="#FBE9E3" stroke="#D85A30" stroke-width="2"/>
+    <circle cx="207" cy="64" r="11" fill="#D85A30"/><text x="207" y="68" text-anchor="middle" class="n">2</text>
+    <text x="225" y="70" class="t">Validate</text>
+    <text x="261" y="100" text-anchor="middle" class="s">1차 필터 · L1–L3</text>
+    <text x="261" y="120" text-anchor="middle" class="s">REVIEW → Slack 검수</text>
+  </g>
+  <g>
+    <rect x="362" y="44" width="148" height="100" rx="12" fill="#FBE9E3" stroke="#D85A30" stroke-width="2"/>
+    <circle cx="382" cy="64" r="11" fill="#D85A30"/><text x="382" y="68" text-anchor="middle" class="n">3</text>
+    <text x="400" y="70" class="t">Execute</text>
+    <text x="436" y="100" text-anchor="middle" class="s">Lima VM 컨테이너</text>
+    <text x="436" y="120" text-anchor="middle" class="s" font-style="italic">→ y_true</text>
+  </g>
+  <g>
+    <rect x="537" y="44" width="148" height="100" rx="12" fill="#E4F0FB" stroke="#378ADD" stroke-width="2"/>
+    <circle cx="557" cy="64" r="11" fill="#378ADD"/><text x="557" y="68" text-anchor="middle" class="n">4</text>
+    <text x="575" y="70" class="t">Detect</text>
+    <text x="611" y="100" text-anchor="middle" class="s">Tetragon eBPF · Mapper</text>
+    <text x="611" y="120" text-anchor="middle" class="s" font-style="italic">→ y_pred</text>
+  </g>
+  <g>
+    <rect x="712" y="44" width="148" height="100" rx="12" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <circle cx="732" cy="64" r="11" fill="#534AB7"/><text x="732" y="68" text-anchor="middle" class="n">5</text>
+    <text x="750" y="70" class="t">Measure</text>
+    <text x="786" y="100" text-anchor="middle" class="s">Iceberg · DuckDB · dbt</text>
+    <text x="786" y="120" text-anchor="middle" class="s">TP · FN · invalid</text>
+  </g>
+
+  <!-- forward edges -->
+  <line x1="162" y1="94" x2="184" y2="94" class="edge" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="337" y1="94" x2="359" y2="94" class="edge" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="512" y1="94" x2="534" y2="94" class="edge" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="687" y1="94" x2="709" y2="94" class="edge" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- return loop -->
+  <path d="M786 146 L786 196 Q786 214 768 214 L104 214 Q86 214 86 196 L86 150" fill="none" class="ret" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#p)"/>
+  <rect x="300" y="202" width="272" height="24" rx="12" class="lblbg"/>
+  <text x="436" y="219" text-anchor="middle" class="lbl">FN만 다음 라운드 목표로 재겨냥 ↺</text>
+</svg>

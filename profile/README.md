@@ -29,20 +29,9 @@ PurpleBPF는 공격(🔴 red)과 방어(🔵 blue)를 eBPF 위에서 합친 **se
 
 ## 🔁 The Loop
 
-```mermaid
-flowchart LR
-    G["🧠 Generate<br/>ATT&CK 지식그래프<br/>GraphRAG + gemma"]:::red
-    V["🧪 Validate<br/>1차 필터 → Validator L1–3<br/>REVIEW는 Slack 검수"]:::red
-    X["💥 Execute<br/>Lima VM 컨테이너<br/><i>y_true</i>"]:::red
-    D["🛡️ Detect<br/>Tetragon eBPF → Mapper<br/><i>y_pred</i>"]:::blue
-    M["📊 Measure<br/>Iceberg · DuckDB · dbt<br/>TP / FN / invalid"]:::purple
-    G --> V --> X --> D --> M
-    M -- "FN만 재겨냥" --> G
-
-    classDef red fill:#FBE9E3,stroke:#D85A30,color:#1A1A18
-    classDef blue fill:#E4F0FB,stroke:#378ADD,color:#1A1A18
-    classDef purple fill:#EEEDFE,stroke:#534AB7,color:#1A1A18
-```
+<p align="center">
+  <img src="loop.svg" width="860" alt="Generate → Validate → Execute → Detect → Measure → FN 재겨냥">
+</p>
 
 라운드 하나(생성 → 측정)는 Dagster `coverage_loop`가 사람 개입 없이 돌린다.
 
@@ -52,7 +41,7 @@ flowchart LR
 |---|---|---|
 | 🧱 컨테이너 탈출 | **T1611** Escape to Host | 호스트 네임스페이스·파일시스템 침투 |
 | 🔑 권한 상승 | **T1548** Abuse Elevation Control | setuid/setgid 악용 |
-| 🕳️ 탐지 우회 채널 | **io_uring** | syscall 진입점 후킹을 비껴가는 비동기 I/O |
+| 🌀 탐지 우회 채널 | **io_uring** | syscall 진입점 후킹을 비껴가는 비동기 I/O |
 
 **타깃**: 보안 전문팀이 없는 클라우드 네이티브 스타트업·중소기업
 
